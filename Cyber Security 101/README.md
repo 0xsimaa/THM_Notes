@@ -1726,3 +1726,19 @@ Wireshark is a powerful traffic analyzer used to inspect packets in depth. It ac
 - **Security Anomaly Detection:** Spotting rogue hosts, abnormal port usage, and suspicious traffic.
     
 - **Protocol Analysis:** Investigating response codes, headers, and payload data.
+
+### GUI Structure & Panes
+
+Wireshark’s main window contains several key sections:
+
+1. **Toolbar:** Contains menus and shortcuts for sniffing, filtering, and processing.
+    
+2. **Display Filter Bar:** Used for querying and filtering traffic views.
+    
+3. **Packet List Pane:** Summary of each packet (source/destination IP, protocol, info). Clicking a packet updates the other panels.
+    
+4. **Packet Details Panel:** Detailed protocol breakdown following the OSI model layers.
+    
+5. **Packet Bytes Pane:** Hex and decoded ASCII representation of the selected packet.
+    
+6. **Status Bar:** Shows interface info, profiles, expert info indicators, and total/processed packet counts.
