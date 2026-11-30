@@ -1715,3 +1715,14 @@ A **Virtual Private Network (VPN)** provides a secure, encrypted "tunnel" over t
 
 ---
 
+### Wireshark Fundamentals & Analysis
+
+### Overview & Use Cases
+
+Wireshark is a powerful traffic analyzer used to inspect packets in depth. It acts solely as a reader/analyzer and is **not** an Intrusion Detection System (IDS).
+
+- **Network Troubleshooting:** Detecting load failures, congestion, and performance bottlenecks.
+    
+- **Security Anomaly Detection:** Spotting rogue hosts, abnormal port usage, and suspicious traffic.
+    
+- **Protocol Analysis:** Investigating response codes, headers, and payload data.
