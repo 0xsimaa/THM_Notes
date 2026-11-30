@@ -1761,3 +1761,14 @@ Packets are dissected into up to 7 OSI layers:
     
 - **Application Data:** Raw application payload data.
 
+### Analysis & Navigation Features
+
+- **Packet Numbers:** Unique numbers assigned to every packet for easy reference and tracking.
+    
+- **Go to Packet / Find Packets:** Navigate or search packets by string, hex, regex, or display filter across specific panes.
+    
+- **Mark Packets & Comments:** Flag critical packets or add persistent notes for collaborative investigation.
+    
+- **Export Packets & Objects:** Extract specific ranges of packets or raw objects (like transferred HTTP/SMB/TFTP files) from the wire.
+    
+- **Expert Info:** Automated categorization of protocol states into severities (**Chat**, **Note**, **Warn**, **Error**) to quickly flag anomalies like malformed packets or checksum errors.
