@@ -1772,3 +1772,33 @@ Packets are dissected into up to 7 OSI layers:
 - **Export Packets & Objects:** Extract specific ranges of packets or raw objects (like transferred HTTP/SMB/TFTP files) from the wire.
     
 - **Expert Info:** Automated categorization of protocol states into severities (**Chat**, **Note**, **Warn**, **Error**) to quickly flag anomalies like malformed packets or checksum errors.
+
+### Filtering & Traffic Management
+
+### 1. Capture vs. Display Filters
+
+- **Capture Filters:** Restrict which packets are recorded while sniffing.
+    
+- **Display Filters:** Restrict which recorded packets are displayed on screen.
+    
+
+### 2. GUI-Based Filtering Options
+
+- **Apply as Filter:** Instantly filters a selected value (e.g., right-click an IP -> Apply as Filter -> Selected).
+    
+- **Conversation Filter:** Isolates all packets belonging to a specific conversation (IP and port pairs).
+    
+- **Colourise Conversation:** Highlights linked packets without hiding other traffic.
+    
+- **Apply as Column:** Adds a specific packet detail as a visible column in the Packet List Pane.
+    
+- **Follow Stream:** Reconstructs raw application-level data streams (TCP, UDP, or HTTP) with client (red) and server (blue) traffic clearly separated.
+    
+
+### 3. Common Display Filter Queries
+
+- **By Protocol:** Type the protocol name (e.g., `http`, `dns`, `ftp`, `arp`).
+    
+- **By Port:** `tcp.port == 80` or `udp.port == 53`
+    
+- **By IP Address:** `ip.addr == 192.168.1.2`
