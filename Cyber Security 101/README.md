@@ -1742,3 +1742,22 @@ Wireshark’s main window contains several key sections:
 5. **Packet Bytes Pane:** Hex and decoded ASCII representation of the selected packet.
     
 6. **Status Bar:** Shows interface info, profiles, expert info indicators, and total/processed packet counts.
+
+### OSI Model Breakdown (Packet Details)
+
+Packets are dissected into up to 7 OSI layers:
+
+- **Frame (Layer 1):** Physical layer frame information.
+    
+- **Source [MAC] (Layer 2):** Data Link layer source and destination MAC addresses.
+    
+- **Source [IP] (Layer 3):** Network layer source and destination IPv4/IPv6 addresses.
+    
+- **Protocol (Layer 4):** Transport layer details (TCP/UDP ports).
+    
+- **Protocol Errors:** Reassembly segments or TCP errors.
+    
+- **Application Protocol (Layer 5+):** Application-specific protocols (HTTP, FTP, SMB, DNS).
+    
+- **Application Data:** Raw application payload data.
+
