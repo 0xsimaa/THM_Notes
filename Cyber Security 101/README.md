@@ -1802,3 +1802,11 @@ Packets are dissected into up to 7 OSI layers:
 - **By Port:** `tcp.port == 80` or `udp.port == 53`
     
 - **By IP Address:** `ip.addr == 192.168.1.2`
+
+
+**ROOM COMPLETE:**
+
+![](https://github.com/0xsimaa/THM_Notes/blob/main/Cyber%20Security%20101/pasted%20file16.png)
+
+---
+
