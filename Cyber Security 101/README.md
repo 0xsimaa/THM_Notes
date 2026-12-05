@@ -1810,3 +1810,91 @@ Packets are dissected into up to 7 OSI layers:
 
 ---
 
+# Tcpdump: Network Traffic Analysis & Packet Sniffing
+
+## Introduction to Tcpdump
+
+`tcpdump` and its underlying `libpcap` library (ported to Windows as `winpcap`) provide a stable, high-performance command-line packet analyzer written in C/C++. Unlike GUI analyzers like Wireshark, `tcpdump` operates entirely via the terminal, making it ideal for headless servers, remote SSH troubleshooting, and rapid packet capture.
+
+## Essential Command-Line Options & Flags
+
+|**Flag / Option**|**Description**|
+|---|---|
+|`-i INTERFACE`|Specifies the network interface to listen on (e.g., `-i eth0`, `-i any`).|
+|`-w FILE`|Writes captured packets to a `.pcap` file for later inspection.|
+|`-r FILE`|Reads and analyzes packets from an existing `.pcap` file.|
+|`-c COUNT`|Limits the packet capture to a specific number of packets before exiting.|
+|`-n`|Disables DNS lookups (does not resolve IP addresses to domain names).|
+|`-nn`|Disables both DNS lookups and port-to-protocol name resolution.|
+|`-v` / `-vv` / `-vvv`|Increases output verbosity (prints TTL, identification, options, etc.).|
+
+## Packet Filtering Expressions
+
+To handle high volumes of network traffic, `tcpdump` allows granular filtering using hosts, ports, protocols, and boolean operators.
+
+### 1. Filtering by Host & Port
+
+- **Specific Host:** `tcpdump host example.com` or `tcpdump host 192.168.1.50`
+    
+- **Source/Destination Host:** `tcpdump src host 10.0.0.5` / `tcpdump dst host 10.0.0.5`
+    
+- **Port Filtering:** `tcpdump port 53` (captures both TCP and UDP port 53 traffic)
+    
+- **Source/Destination Port:** `tcpdump src port 80` / `tcpdump dst port 443`
+    
+
+### 2. Filtering by Protocol
+
+- **Protocols:** `ip`, `ip6`, `udp`, `tcp`, `icmp`, `arp`
+    
+- _Example:_ `tcpdump icmp` captures ping requests/replies and TTL expiration notices.
+    
+
+### 3. Logical Operators
+
+- **`and` (or `&&`):** Matches packets meeting multiple conditions (e.g., `tcpdump host 1.1.1.1 and tcp`).
+    
+- **`or` (or `||`):** Matches packets meeting any condition (e.g., `tcpdump udp or icmp`).
+    
+- **`not` (or `!`):** Negates a condition (e.g., `tcpdump not tcp`).
+    
+
+## Advanced Filtering: Length & TCP Flags
+
+### Packet Length Filters
+
+- `greater LENGTH`: Filters packets equal to or larger than the specified byte count (e.g., `tcpdump -r traffic.pcap greater 15000`).
+    
+- `less LENGTH`: Filters packets equal to or smaller than the specified byte count (e.g., `tcpdump -r traffic.pcap less 60`).
+    
+
+### Filtering by TCP Flags
+
+Using byte-offset syntax (`proto[expr:size]`), `tcpdump` can inspect protocol headers to isolate specific TCP states:
+
+- **SYN Packets only:** `tcpdump "tcp[tcpflags] == tcp-syn"`
+    
+- **At least SYN set:** `tcpdump "tcp[tcpflags] & tcp-syn != 0"`
+    
+- **SYN or ACK set:** `tcpdump "tcp[tcpflags] & (tcp-syn|tcp-ack) != 0"`
+    
+
+## Output Manipulation & Display Options
+
+|**Flag**|**Description**|
+|---|---|
+|`-q`|Quick/quiet output (displays brief packet info).|
+|`-e`|Includes link-level headers (displays source and destination MAC addresses).|
+|`-A`|Prints packet data encoded in ASCII (useful for plaintext payloads).|
+|`-xx`|Displays packet contents in raw hexadecimal format octet by octet.|
+|`-X`|Shows packet headers and payload data in **both** hexadecimal and ASCII formats.|
+
+## Practical Command Examples
+
+- **Capture 50 verbose packets on Ethernet:**`sudo tcpdump -i eth0 -c 50 -v`
+    
+- **Capture all traffic to/from example.com on port 443 and save to a file:**`sudo tcpdump -i eth0 host example.com and tcp port 443 -w https.pcap`
+    
+- **Read a pcap file without name resolution, displaying MAC addresses:**`tcpdump -r traffic.pcap -n -e`
+    
+- **Inspect HTTP traffic payload in ASCII from a capture file:**`tcpdump -r traffic.pcap -A tcp port 80`
