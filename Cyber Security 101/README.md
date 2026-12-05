@@ -1810,25 +1810,25 @@ Packets are dissected into up to 7 OSI layers:
 
 ---
 
-# Tcpdump: Network Traffic Analysis & Packet Sniffing
+### Tcpdump: Network Traffic Analysis & Packet Sniffing
 
-## Introduction to Tcpdump
+### Introduction to Tcpdump
 
 `tcpdump` and its underlying `libpcap` library (ported to Windows as `winpcap`) provide a stable, high-performance command-line packet analyzer written in C/C++. Unlike GUI analyzers like Wireshark, `tcpdump` operates entirely via the terminal, making it ideal for headless servers, remote SSH troubleshooting, and rapid packet capture.
 
-## Essential Command-Line Options & Flags
+### Essential Command-Line Options & Flags
 
-|**Flag / Option**|**Description**|
-|---|---|
-|`-i INTERFACE`|Specifies the network interface to listen on (e.g., `-i eth0`, `-i any`).|
-|`-w FILE`|Writes captured packets to a `.pcap` file for later inspection.|
-|`-r FILE`|Reads and analyzes packets from an existing `.pcap` file.|
-|`-c COUNT`|Limits the packet capture to a specific number of packets before exiting.|
-|`-n`|Disables DNS lookups (does not resolve IP addresses to domain names).|
-|`-nn`|Disables both DNS lookups and port-to-protocol name resolution.|
-|`-v` / `-vv` / `-vvv`|Increases output verbosity (prints TTL, identification, options, etc.).|
+| **Flag / Option**     | **Description**                                                           |
+| --------------------- | ------------------------------------------------------------------------- |
+| `-i INTERFACE`        | Specifies the network interface to listen on (e.g., `-i eth0`, `-i any`). |
+| `-w FILE`             | Writes captured packets to a `.pcap` file for later inspection.           |
+| `-r FILE`             | Reads and analyzes packets from an existing `.pcap` file.                 |
+| `-c COUNT`            | Limits the packet capture to a specific number of packets before exiting. |
+| `-n`                  | Disables DNS lookups (does not resolve IP addresses to domain names).     |
+| `-nn`                 | Disables both DNS lookups and port-to-protocol name resolution.           |
+| `-v` / `-vv` / `-vvv` | Increases output verbosity (prints TTL, identification, options, etc.).   |
 
-## Packet Filtering Expressions
+### Packet Filtering Expressions
 
 To handle high volumes of network traffic, `tcpdump` allows granular filtering using hosts, ports, protocols, and boolean operators.
 
@@ -1859,7 +1859,7 @@ To handle high volumes of network traffic, `tcpdump` allows granular filtering u
 - **`not` (or `!`):** Negates a condition (e.g., `tcpdump not tcp`).
     
 
-## Advanced Filtering: Length & TCP Flags
+### Advanced Filtering: Length & TCP Flags
 
 ### Packet Length Filters
 
@@ -1879,17 +1879,17 @@ Using byte-offset syntax (`proto[expr:size]`), `tcpdump` can inspect protocol he
 - **SYN or ACK set:** `tcpdump "tcp[tcpflags] & (tcp-syn|tcp-ack) != 0"`
     
 
-## Output Manipulation & Display Options
+### Output Manipulation & Display Options
 
-|**Flag**|**Description**|
-|---|---|
-|`-q`|Quick/quiet output (displays brief packet info).|
-|`-e`|Includes link-level headers (displays source and destination MAC addresses).|
-|`-A`|Prints packet data encoded in ASCII (useful for plaintext payloads).|
-|`-xx`|Displays packet contents in raw hexadecimal format octet by octet.|
-|`-X`|Shows packet headers and payload data in **both** hexadecimal and ASCII formats.|
+| **Flag** | **Description**                                                                  |
+| -------- | -------------------------------------------------------------------------------- |
+| `-q`     | Quick/quiet output (displays brief packet info).                                 |
+| `-e`     | Includes link-level headers (displays source and destination MAC addresses).     |
+| `-A`     | Prints packet data encoded in ASCII (useful for plaintext payloads).             |
+| `-xx`    | Displays packet contents in raw hexadecimal format octet by octet.               |
+| `-X`     | Shows packet headers and payload data in **both** hexadecimal and ASCII formats. |
 
-## Practical Command Examples
+### Practical Command Examples
 
 - **Capture 50 verbose packets on Ethernet:**`sudo tcpdump -i eth0 -c 50 -v`
     
@@ -1905,3 +1905,113 @@ Using byte-offset syntax (`proto[expr:size]`), `tcpdump` can inspect protocol he
 
 ---
 
+### Nmap: Network Discovery & Port Scanning
+
+### Overview & Purpose
+
+When conducting network reconnaissance or security auditing, manual methods like using `telnet` for port testing or individual `ping` sweeps are too slow and unreliable. **Nmap** (Network Mapper) is a powerful, open-source network scanner designed to discover live hosts, identify open ports, detect services/versions, and fingerprint operating systems across local or remote networks.
+
+### Target Specification
+
+Nmap provides flexible ways to define target hosts and networks:
+
+- **Single IP / Hostname:** `192.168.1.50` or `example.thm`
+    
+- **IP Range:** `192.168.1.1-50`
+    
+- **Subnet (CIDR):** `192.168.1.0/24` (scans all 256 addresses from `.0` to `.255`)
+    
+- **List Scan:** `-sL` (lists targets without actually sending scan packets to confirm scope)
+    
+
+### Host Discovery (Who is Online?)
+
+Host discovery identifies which IP addresses are active before spending time scanning ports.
+
+- **Ping Scan (`-sn`):** Discovers live hosts without scanning ports.
+    
+    - _Local Networks:_ Sends ARP requests (and MAC addresses/vendors can be identified).
+        
+    - _Remote Networks (separated by routers):_ Uses ICMP echo requests, timestamp requests, and TCP SYN/ACK packets.
+        
+- **Treat All Hosts as Online (`-Pn`):** Forces Nmap to skip host discovery and port-scan every target, which is useful when hosts block ICMP pings.
+    
+
+### Port Scanning & Service Detection
+
+Once live hosts are found, Nmap scans ports to discover listening network services.
+
+### Core Port Scan Types
+
+| **Option** | **Scan Type**          | **Description**                                                                                                 |
+| ---------- | ---------------------- | --------------------------------------------------------------------------------------------------------------- |
+| `-sT`      | TCP Connect Scan       | Completes the full 3-way handshake. Used automatically if run as a non-root user.                               |
+| `-sS`      | TCP SYN Scan (Stealth) | Sends only a SYN packet (first step). Leaves no full connection, creating fewer logs. Requires root/sudo.       |
+| `-sU`      | UDP Scan               | Scans UDP ports (e.g., DNS, DHCP, SNMP) by sending UDP packets and looking for ICMP port-unreachable responses. |
+
+### Port Selection Options
+
+- `-F`: Fast mode (scans the 100 most common ports instead of the default 1,000).
+    
+- `-p[range]`: Scans specific ports (e.g., `-p1-1024`, `-p-` to scan all 65,535 ports).
+    
+
+### Service and OS Fingerprinting
+
+- `-O`: Enables Operating System detection based on packet responses.
+    
+- `-sV`: Enables Service and Version detection (probes open ports to identify exact software versions).
+    
+- `-A`: Enables aggressive detection (combines OS detection, version scanning, and traceroute).
+    
+
+### Performance & Timing Control
+
+Nmap allows fine-tuning scan speeds to balance stealth against execution time.
+
+### Timing Templates (`-T<0-5>`)
+
+- **`T0` (Paranoid):** Extremely slow, waits 5 minutes between probes (designed for IDS evasion).
+    
+- **`T1` (Sneaky):** Slow, waits 15 seconds between probes.
+    
+- **`T2` (Polite):** Slows down to prevent network congestion.
+    
+- **`T3` (Normal):** Default behavior.
+    
+- **`T4` (Aggressive):** Assumes a fast, reliable network.
+    
+- **`T5` (Insane):** Extremely fast, risks missing open ports due to packet drops.
+    
+
+### Advanced Rate & Parallelism Controls
+
+- `--min-parallelism <num>` / `--max-parallelism <num>`: Sets active concurrent probe limits.
+    
+- `--min-rate <num>` / `--max-rate <num>`: Controls packet transmission speed (packets per second).
+    
+- `--host-timeout <time>`: Maximum time to wait for a lagging target host.
+    
+
+### Verbosity, Debugging, & Saving Reports
+
+- **Verbosity (`-v`, `-vv`):** Prints real-time progress and scan stages to the terminal.
+    
+- **Debugging (`-d`, `-d9`):** Outputs deep internal diagnostics for troubleshooting.
+    
+
+### Report Output Formats
+
+- `-oN <file>`: Normal human-readable text output.
+    
+- `-oX <file>`: XML format (ideal for parsing and tool integration).
+    
+- `-oG <file>`: Grepable output (designed for `grep`/`awk`).
+    
+- `-oA <basename>`: Generates reports in all three major formats simultaneously (`.nmap`, `.xml`, `.gnmap`).
+
+**ROOM COMPLETE**
+
+![](https://github.com/0xsimaa/THM_Notes/blob/main/Cyber%20Security%20101/pasted%20file18.png)
+
+---
