@@ -1898,3 +1898,10 @@ Using byte-offset syntax (`proto[expr:size]`), `tcpdump` can inspect protocol he
 - **Read a pcap file without name resolution, displaying MAC addresses:**`tcpdump -r traffic.pcap -n -e`
     
 - **Inspect HTTP traffic payload in ASCII from a capture file:**`tcpdump -r traffic.pcap -A tcp port 80`
+
+**ROOM COMPLETE:**
+
+![](https://github.com/0xsimaa/THM_Notes/blob/main/Cyber%20Security%20101/pasted%20file17.png)
+
+---
+
