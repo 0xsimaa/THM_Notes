@@ -2093,3 +2093,6 @@ The modulo operator calculates the remainder when one number is divided by anoth
 - Acts like a clock wraparound.
     
 - **Non-reversible:** Given an equation like x%5=4x \% 5 = 4x%5=4, infinitely many values of xxx can satisfy it.
+
+**ROOM COMPLETE:**
+
