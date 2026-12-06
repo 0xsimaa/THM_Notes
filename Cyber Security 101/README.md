@@ -2015,3 +2015,81 @@ Nmap allows fine-tuning scan speeds to balance stealth against execution time.
 ![](https://github.com/0xsimaa/THM_Notes/blob/main/Cyber%20Security%20101/pasted%20file18.png)
 
 ---
+
+### Cryptography Fundamentals
+
+### Core Purpose & Legal Standards
+
+Cryptography is the practice and study of techniques for secure communication and data protection in the presence of adversaries. Its primary goals are to ensure **confidentiality**, **integrity**, and **authenticity**.
+
+### Regulatory Compliance Standards
+
+Handling sensitive data requires adherence to strict legal frameworks:
+
+- **PCI DSS (Payment Card Industry Data Security Standard):** Governs payment card data storage (data at rest) and transmission (data in transit) for organizations.
+    
+- **Medical Data Regulations:** Enforces privacy and security for healthcare records, varying by region:
+    
+    - **HIPAA / HITECH:** United States
+        
+    - **GDPR:** European Union
+        
+    - **DPA:** United Kingdom
+        
+
+### Key Cryptographic Terminology
+
+|Term|Definition|
+|---|---|
+|**Plaintext**|The original, readable message or data before encryption (e.g., text, images, files).|
+|**Ciphertext**|The scrambled, unreadable version of the data after encryption.|
+|**Cipher**|The algorithm or mathematical method used to convert plaintext to ciphertext and back.|
+|**Key**|A string of bits used by the cipher to perform encryption or decryption.|
+|**Encryption**|The process of converting plaintext into ciphertext using a cipher and key.|
+|**Decryption**|The reverse process of converting ciphertext back into readable plaintext using a key.|
+
+### Historical Ciphers: Caesar Cipher
+
+One of the simplest historical ciphers is the **Caesar Cipher**, which works by shifting each letter in the alphabet by a fixed number (the key).
+
+- **Example:** With a right shift of 3, `TRY` becomes `WUB`.
+    
+- **Security Limitations:** Highly insecure by modern standards. Because the English alphabet has 26 letters, there are only 25 possible keys, making brute-force decryption trivial.
+    
+
+### Symmetric vs. Asymmetric Encryption
+
+|Feature|Symmetric Encryption|Asymmetric Encryption|
+|---|---|---|
+|**Key Usage**|Uses the **same** private key for both encryption and decryption.|Uses a **key pair** (Public key for encryption, Private key for decryption).|
+|**Performance**|Fast; highly efficient for bulk data encryption.|Slower; requires larger keys and more computational overhead.|
+|**Key Distribution**|Difficult; sharing the secret key securely over open channels is challenging.|Solved; public keys can be shared freely, while private keys remain guarded.|
+|**Common Examples**|**AES** (Advanced Encryption Standard), **DES** (deprecated), **3DES** (deprecated).|**RSA**, **Diffie-Hellman** (key exchange), **ECC** (Elliptic Curve Cryptography).|
+
+### Mathematical Foundations
+
+Modern cryptography relies heavily on core mathematical operations:
+
+### 1. XOR Operation ($\oplus$ / `^`)
+
+XOR compares two bits and returns `1` if the bits are different, and `0` if they are the same.
+
+- **Truth Table:** $0 \oplus 0 = 0$ | $0 \oplus 1 = 1$ | $1 \oplus 0 = 1$ | $1 \oplus 1 = 0$
+    
+- **Key Properties:**
+    
+    - $A \oplus A = 0$
+        
+    - $A \oplus 0 = A$
+        
+    - It is commutative and associative.
+        
+- **Cryptographic Use:** Applying XOR with the same key twice reverses the operation ($C \oplus K = P$), serving as a basic symmetric encryption mechanism.
+
+### 2. Modulo Operation (`%` / `mod`)
+
+The modulo operator calculates the remainder when one number is divided by another (e.g., 23 mod 6=523 \text{ mod } 6 = 523 mod 6=5, since 23=3×6+523 = 3 \times 6 + 523=3×6+5).
+
+- Acts like a clock wraparound.
+    
+- **Non-reversible:** Given an equation like x%5=4x \% 5 = 4x%5=4, infinitely many values of xxx can satisfy it.
