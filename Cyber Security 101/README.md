@@ -2096,3 +2096,7 @@ The modulo operator calculates the remainder when one number is divided by anoth
 
 **ROOM COMPLETE:**
 
+![](https://github.com/0xsimaa/THM_Notes/blob/main/Cyber%20Security%20101/pasted%20file19.png)
+
+---
+
